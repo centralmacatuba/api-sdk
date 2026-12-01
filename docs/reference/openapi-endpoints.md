@@ -479,13 +479,14 @@ Consulta por id quando id é positivo; sem id válido, retorna o contexto de pá
 
 **verificar**
 
-Verifica se um slug de redirecionamento existe e se está autorizado para o domínio da requisição.
+Verifica se um slug existe e se está autorizado para o host original encaminhado pelo site.
 
 ### Parâmetros de consulta
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
 | `url` | Sim | string | — |
+| `host` | Sim | string | Host original da página que iniciou o redirecionamento. |
 
 ### Resposta de sucesso (HTTP 200)
 

@@ -397,7 +397,7 @@ export interface paths {
         };
         /**
          * verificar
-         * @description Verifica se um slug de redirecionamento existe e se está autorizado para o domínio da requisição.
+         * @description Verifica se um slug existe e se está autorizado para o host original encaminhado pelo site.
          */
         get: operations["redicionador_verificar"];
         put?: never;
@@ -3033,6 +3033,8 @@ export interface operations {
         parameters: {
             query: {
                 url: string;
+                /** @description Host original da página que iniciou o redirecionamento. */
+                host: string;
             };
             header?: never;
             path?: never;
