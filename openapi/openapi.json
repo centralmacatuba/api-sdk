@@ -4471,7 +4471,7 @@
           "redicionador"
         ],
         "summary": "verificar",
-        "description": "Verifica se um slug de redirecionamento existe e se está autorizado para o domínio da requisição.",
+        "description": "Verifica se um slug existe e se está autorizado para o host original encaminhado pelo site.",
         "operationId": "redicionador_verificar",
         "parameters": [
           {
@@ -4480,6 +4480,16 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "host",
+            "in": "query",
+            "required": true,
+            "description": "Host original da página que iniciou o redirecionamento.",
+            "schema": {
+              "type": "string",
+              "pattern": "^([a-z0-9-]+\\.)*centralmacatuba\\.(qzz\\.io|dpdns\\.org)$"
             }
           }
         ],
