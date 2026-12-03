@@ -53,7 +53,7 @@ console.log(resultado);
 
 ## TypeScript
 
-Os parâmetros e as respostas JSON são inferidos do contrato OpenAPI versionado neste repositório. O pacote publicado inclui as declarações TypeScript geradas a partir desse contrato, mas não distribui o arquivo `openapi/openapi.json`. Os métodos também validam em tempo de compilação os parâmetros obrigatórios de cada endpoint.
+Os parâmetros e as respostas JSON são inferidos do contrato OpenAPI versionado neste repositório. A distribuição npm inclui tanto as declarações TypeScript geradas quanto o arquivo original `openapi/openapi.json`, permitindo que ferramentas de desenvolvimento consumam o mesmo contrato sem depender do repositório de implementação. Os métodos também validam em tempo de compilação os parâmetros obrigatórios de cada endpoint.
 
 ```ts
 import { CentralMacatubaSDK } from "@centralmacatuba/api";
