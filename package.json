@@ -39,6 +39,7 @@
   },
   "files": [
     "dist",
+    "openapi/openapi.json",
     "README.md",
     "LICENSE"
   ],
