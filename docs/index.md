@@ -29,7 +29,7 @@ A `@centralmacatuba/api` é uma biblioteca para consumir a API pública do proje
 A SDK fornece um cliente configurável e namespaces por serviço, preservando os tipos derivados do contrato OpenAPI versionado no repositório.
 
 ::: warning Estado do pacote
-A SDK está em desenvolvimento inicial (`0.1.0`) e ainda não foi publicada no npm. Consulte o [guia de instalação](/guide/installation) para conhecer as formas de uso disponíveis durante o desenvolvimento.
+A versão de bootstrap `0.0.1` ainda não foi publicada no npm. Consulte o [guia de instalação](/guide/installation) para conhecer as formas de uso durante o desenvolvimento; a primeira versão estável prevista é `0.1.0`.
 :::
 
 ## Navegação
