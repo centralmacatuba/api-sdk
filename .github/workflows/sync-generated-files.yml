@@ -131,7 +131,14 @@ jobs:
           configure_git
           git commit -m "$(commit_message)"
 
+          dispatch_ci() {
+            # GITHUB_TOKEN pushes do not trigger push workflows. workflow_dispatch
+            # is an explicit exception and validates the exact updated branch tip.
+            gh workflow run ci.yml --ref "$BRANCH_NAME"
+          }
+
           if push_with_token; then
+            dispatch_ci
             exit 0
           fi
 
@@ -154,3 +161,4 @@ jobs:
 
           git commit -m "$(commit_message)"
           push_with_token
+          dispatch_ci
