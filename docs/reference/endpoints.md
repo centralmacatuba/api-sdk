@@ -16,6 +16,7 @@ A instância de `CentralMacatubaSDK` agrupa as rotas públicas em namespaces. Os
 | `novidades` | `pesquisar(...args)`, `verificar(...args)` | `/api/novidades/{pesquisar,verificar}` |
 | `paginas` | `pesquisar(...args)`, `verificar(...args)` | `/api/paginas/{pesquisar,verificar}` |
 | `redicionador` | `verificar(...args)` | `/api/redicionador/verificar` |
+| `servicos` | `pesquisar(...args)` | `/api/servicos/pesquisar` |
 | `servicos` | `verificar(...args)` | `/api/servicos/verificar` |
 | `servicos.cursos` | `pesquisar(...args)`, `verificar(...args)` | `/api/servicos/cursos/{pesquisar,verificar}` |
 | `servicos.docs` | `pesquisar(...args)`, `verificar(...args)` | `/api/servicos/docs/{pesquisar,verificar}` |
