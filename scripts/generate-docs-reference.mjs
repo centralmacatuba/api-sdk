@@ -62,7 +62,7 @@ const descriptionRewrites = new Map([
   ],
   [
     "Pesquisa de páginas. Sem q, o PHP retorna status=false; com q, retorna total e resultados.",
-    "Pesquisa páginas. Sem o parâmetro `q`, o PHP retorna `status=false`; com `q`, retorna o total e os resultados.",
+    "O schema OpenAPI declara `q` como opcional. A implementação observada retorna `status=false` quando `q` está ausente; confirme o comportamento do endpoint antes de tratar a omissão como suportada. Com `q`, retorna o total e os resultados.",
   ],
   [
     "tipo é obrigatório. filtro seleciona um campo de pesquisa conforme o tipo: radio e podcast aceitam nome, descricao_curta, descricao_longa e tipo; tv aceita nome, descricao_curta, descricao_longa, categoria e qualidade; vod aceita nome, descricao_curta, descricao_longa, categoria e classificacao; camera aceita nome, descricao_longa e tipo_stream. filtro=tudo (padrão) ou um valor não disponível para o tipo informado pesquisa em todos os campos daquele tipo.",
