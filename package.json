@@ -76,5 +76,10 @@
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
     "vitepress": "1.6.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": "^7.1.0"
+    }
   }
 }
