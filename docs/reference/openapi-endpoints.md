@@ -149,7 +149,7 @@ Lista informações que correspondem ao parâmetro p e ao filtro solicitado; sem
 
 **verificar**
 
-Consulta informações. funcao=tudo retorna lista paginada; funcao=uma exige id ou nome e retorna um registro. Parâmetros inválidos retornam HTTP 400 e registro inexistente HTTP 404.
+Consulta informações. funcao=tudo retorna lista paginada; funcao=uma exige id ou nome e retorna um registro ou null. Parâmetros ou função inválidos podem retornar um objeto de erro com HTTP 200; uma consulta individual sem correspondência pode retornar null com HTTP 200.
 
 ### Parâmetros de consulta
 
@@ -429,7 +429,7 @@ Pesquisa páginas por título ou slug. q é obrigatório e não pode ser vazio. 
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `q` | Não | string | — |
+| `q` | Sim | string | Termo de pesquisa obrigatório; não pode ser vazio. |
 | `page` | Não | integer | Número da página (base 1). Padrão: 1. |
 | `limit` | Não | integer | Quantidade máxima de registros por página. Padrão: 20; máximo: 100. |
 
