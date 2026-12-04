@@ -174,7 +174,7 @@ describe("CentralMacatuba", () => {
     });
   });
 
-  it("reports malformed JSON with the response status", async () => {
+  it("classifies an HTTP error before rejecting its malformed JSON body", async () => {
     const client = new CentralMacatuba({
       fetch: vi.fn().mockResolvedValue(
         new Response("{invalid", {
@@ -187,7 +187,31 @@ describe("CentralMacatuba", () => {
     await expect(client.request("/api/avisos/verificar")).rejects.toMatchObject({
       name: "CentralMacatubaError",
       status: 502,
-      message: "A API retornou um JSON inválido.",
+      message: "A API respondeu com HTTP 502.",
+      response: "{invalid",
+    });
+  });
+
+  it("preserves HTTP metadata when reading a received response body fails", async () => {
+    const response = new Response("{}", {
+      status: 200,
+      headers: {
+        "content-type": "application/json",
+        "x-response-context": "preserved",
+      },
+    });
+    vi.spyOn(response, "text").mockRejectedValue(new Error("stream failed"));
+    const client = new CentralMacatuba({
+      fetch: vi.fn().mockResolvedValue(response),
+    });
+
+    await expect(client.request("/api/avisos/verificar")).rejects.toMatchObject({
+      name: "CentralMacatubaError",
+      status: 200,
+      url: "https://publica.api.centralmacatuba.qzz.io/api/avisos/verificar",
+      headers: expect.any(Headers),
+      message: "A resposta HTTP foi recebida, mas não foi possível ler seu corpo.",
+      cause: expect.any(Error),
     });
   });
 
