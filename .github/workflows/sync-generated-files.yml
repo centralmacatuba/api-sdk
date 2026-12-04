@@ -121,8 +121,18 @@ jobs:
             git -c http.extraheader="AUTHORIZATION: basic $auth_header" push origin "HEAD:$BRANCH_NAME"
           }
 
-          generate_selected
-          stage_selected
+          generate_without_token() {
+            # Keep the write credential out of the environment inherited by
+            # branch-controlled generators and documentation tooling.
+            local saved_token="${GH_TOKEN-}"
+            unset GH_TOKEN
+            generate_selected
+            stage_selected
+            export GH_TOKEN="$saved_token"
+            unset saved_token
+          }
+
+          generate_without_token
 
           if git diff --cached --quiet; then
             echo "Selected generated files are already synchronized."
@@ -152,8 +162,7 @@ jobs:
             pnpm install --frozen-lockfile --ignore-scripts
           fi
 
-          generate_selected
-          stage_selected
+          generate_without_token
 
           if git diff --cached --quiet; then
             echo "Selected generated files already match the updated branch."
