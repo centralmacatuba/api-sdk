@@ -96,8 +96,12 @@ async function parseBody(response: Response, requestUrl: string): Promise<unknow
     try {
       return JSON.parse(text) as unknown;
     } catch (cause) {
+      // Em respostas não-2xx, preserve o corpo bruto para classificar a falha
+      // pelo status HTTP, mesmo quando o JSON retornado estiver malformado.
+      if (!response.ok) return text;
       throw new CentralMacatubaError("A API retornou um JSON inválido.", {
         status: response.status,
+        statusText: response.statusText,
         url: response.url || requestUrl,
         headers: response.headers,
         response: text,
@@ -210,7 +214,7 @@ export class CentralMacatuba {
     const options = requestOptions ?? {};
     const url = `${this.baseUrl}${endpoint}${queryString(query)}`;
     const headers = new Headers(this.defaultHeaders);
-    new Headers(options.headers).forEach((value, key) => headers.set(key, value));
+    new Headers(options.headers).forEach((value, key) => { headers.set(key, value); });
 
     const timeoutMs = validateTimeoutMs(options.timeoutMs ?? this.timeoutMs, url);
 
@@ -224,18 +228,20 @@ export class CentralMacatuba {
           }, timeoutMs)
         : undefined;
 
-    const abort = () => controller.abort(options.signal?.reason);
+    const abort = () => { controller.abort(options.signal?.reason); };
     if (options.signal?.aborted) {
       abort();
     } else {
       options.signal?.addEventListener("abort", abort, { once: true });
     }
 
+    let receivedResponse: Response | undefined;
+
     try {
       // Fetch nativa é um método sensível ao receptor em alguns navegadores.
       // Invocá-la por uma variável local evita passar a instância do cliente como this.
       const fetchImplementation = this.fetchImplementation;
-      const response = await fetchImplementation(url, {
+      const response = receivedResponse = await fetchImplementation(url, {
         method: "GET",
         headers,
         signal: controller.signal,
@@ -300,15 +306,31 @@ export class CentralMacatuba {
       };
     } catch (error) {
       if (error instanceof CentralMacatubaError) throw error;
+      const responseContext = receivedResponse
+        ? {
+            status: receivedResponse.status,
+            statusText: receivedResponse.statusText,
+            url: receivedResponse.url || url,
+            headers: receivedResponse.headers,
+          }
+        : { url };
       if (timedOut) {
-        throw new CentralMacatubaError(`A requisição excedeu ${timeoutMs} ms.`, { url, cause: error });
+        throw new CentralMacatubaError(`A requisição excedeu ${timeoutMs} ms.`, {
+          ...responseContext,
+          cause: error,
+        });
       }
       if (options.signal?.aborted) {
-        throw new CentralMacatubaError("A requisição foi cancelada.", { url, cause: error });
+        throw new CentralMacatubaError("A requisição foi cancelada.", {
+          ...responseContext,
+          cause: error,
+        });
       }
       throw new CentralMacatubaError(
-        "Não foi possível conectar à API pública da Central Macatuba.",
-        { url, cause: error },
+        receivedResponse
+          ? "A resposta HTTP foi recebida, mas não foi possível ler seu corpo."
+          : "Não foi possível conectar à API pública da Central Macatuba.",
+        { ...responseContext, cause: error },
       );
     } finally {
       if (timer !== undefined) clearTimeout(timer);
