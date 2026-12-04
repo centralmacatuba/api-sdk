@@ -2025,7 +2025,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Retorna a lista de links, um link individual ou as solicitações pendentes, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação. */
+            /** @description Retorna a lista de links ativos ou um link individual, conforme o parâmetro funcao. Os registros incluem o campo status; solicitações pendentes não fazem parte da interface pública da SDK. */
             200: {
                 headers: {
                     [name: string]: unknown;

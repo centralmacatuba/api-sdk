@@ -280,7 +280,7 @@ Consulta links públicos ativos ou consulta um link por ID. A função `pendente
 
 ### Resposta de sucesso (HTTP 200)
 
-Retorna a lista de links, um link individual ou as solicitações pendentes, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação.
+Retorna a lista de links ativos ou um link individual, conforme o parâmetro funcao. Os registros incluem o campo status; solicitações pendentes não fazem parte da interface pública da SDK.
 
 ### Respostas adicionais
 
