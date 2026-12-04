@@ -423,13 +423,13 @@ funcao=tudo retorna uma lista; funcao=uma com id válido retorna um registro. Er
 
 **pesquisar**
 
-Pesquisa páginas por título ou slug. q é obrigatório e não pode ser vazio. page e limit controlam a paginação.
+Pesquisa páginas por título ou slug. O schema declara `q` opcional, mas a implementação observada retorna erro quando `q` está ausente ou vazio. page e limit controlam a paginação.
 
 ### Parâmetros de consulta
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `q` | Não | string | — |
+| `q` | Não | string | Termo de pesquisa. O schema declara o parâmetro opcional; a implementação observada exige um valor não vazio. |
 | `page` | Não | integer | Número da página (base 1). Padrão: 1. |
 | `limit` | Não | integer | Quantidade máxima de registros por página. Padrão: 20; máximo: 100. |
 
