@@ -22,6 +22,9 @@ type JornalFilterIsRestricted = Assert<
   >
 >;
 
+type PagesQuery = EndpointQuery<"/api/paginas/pesquisar">;
+type PagesSearchTermIsOptional = Assert<Equal<IsRequired<PagesQuery, "q">, false>>;
+
 type MapaQuery = EndpointQuery<"/api/mapa/pesquisar">;
 type MapaSearchTermIsOptional = Assert<Equal<IsRequired<MapaQuery, "q">, false>>;
 
@@ -74,8 +77,9 @@ function checkResourceTypes(api: import("../src/index.js").CentralMacatubaSDK) {
   // Required query arguments must also be enforced on the public resource methods.
   // @ts-expect-error jornal search requires a query
   api.jornal.pesquisar();
-  // The latest OpenAPI contract makes q optional for map search.
+  // The OpenAPI schema marks q optional for both map and pages search.
   api.mapa.pesquisar({});
+  api.paginas.pesquisar({});
   // @ts-expect-error redirect verification requires url
   api.redicionador.verificar({});
   // @ts-expect-error document verification requires slug
