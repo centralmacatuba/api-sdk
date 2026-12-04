@@ -19,13 +19,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: sync-generated-${{ github.ref }}
+  group: sync-generated-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   sync:
     permissions:
       contents: write
+      actions: write
     # Keep the default branch protected; only write back to same-repository PRs.
     if: github.ref != 'refs/heads/principal' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
