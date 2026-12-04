@@ -118,7 +118,7 @@ for (const [route, pathItem] of Object.entries(contract.paths ?? {})) {
     lines.push("| Parâmetro | Obrigatório | Tipo | Descrição |", "|---|---:|---|---|");
     for (const parameter of parameters) {
       lines.push(
-        `| \`${escapeCell(parameter.name)}\` | ${parameter.required ? "Sim" : "Não"} | ${escapeCell(schemaType(parameter.schema))} | ${escapeCell(parameter.description ?? parameter.schema?.description)} |`,
+        `| \`${escapeCell(parameter.name)}\` | ${parameter.required ? "Sim" : "Não"} | ${escapeCell(formatDescription(schemaType(parameter.schema)))} | ${escapeCell(formatDescription(parameter.description ?? parameter.schema?.description))} |`,
       );
     }
     lines.push("");
