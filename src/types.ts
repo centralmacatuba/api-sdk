@@ -87,7 +87,7 @@ export type EndpointResponseWithMetadata<P extends keyof paths> = ApiResponseWit
 
 export type EndpointRequestArgs<P extends keyof paths> =
   [EndpointQuery<P>] extends [never]
-    ? [options?: RequestOptions]
+    ? [options?: RequestOptions] | [query?: undefined, options?: RequestOptions]
     : {} extends EndpointQuery<P>
       ? [query?: EndpointQuery<P>, options?: RequestOptions]
       : [query: EndpointQuery<P>, options?: RequestOptions];
