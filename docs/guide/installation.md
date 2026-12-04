@@ -26,7 +26,7 @@ yarn add @centralmacatuba/api
 
 ## GitHub Packages
 
-O mesmo pacote também está disponível no GitHub Packages. Para usar esse registry, adicione ao `.npmrc` do projeto:
+A publicação no GitHub Packages está planejada para ocorrer após a primeira publicação no npm. Até que essa publicação seja confirmada, o pacote não pode ser instalado por esse registry. Quando estiver disponível, configure o `.npmrc` do projeto da seguinte forma:
 
 ```ini
 @centralmacatuba:registry=https://npm.pkg.github.com
