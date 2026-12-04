@@ -2751,8 +2751,7 @@ export interface operations {
     paginas_pesquisar: {
         parameters: {
             query: {
-                /** @description Termo de pesquisa obrigatório; não pode ser vazio. */
-                q: string;
+                q?: string;
                 /** @description Número da página (base 1). Padrão: 1. */
                 page?: number;
                 /** @description Quantidade máxima de registros por página. Padrão: 20; máximo: 100. */
