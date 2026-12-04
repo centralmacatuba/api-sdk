@@ -1,7 +1,11 @@
 name: Sync pnpm lockfile
 
 on:
-  # Manual execution only. Automatic triggers are intentionally disabled.
+  push:
+    branches:
+      - "**"
+    paths:
+      - "package.json"
   workflow_dispatch:
 
 permissions:
@@ -98,3 +102,6 @@ jobs:
           git commit -m "chore: sync pnpm lockfile"
           AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
           git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push
+
+          # A GITHUB_TOKEN push does not trigger pull_request workflows.
+          gh workflow run ci.yml --ref "${GITHUB_REF_NAME}"
