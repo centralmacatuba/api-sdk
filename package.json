@@ -1,6 +1,6 @@
 {
   "name": "@centralmacatuba/api",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "SDK em JavaScript e TypeScript para a API pública do projeto independente Central Macatuba.",
   "license": "MIT",
   "author": "Desenvolvedor EE <desenvolvedor.ee@desenvolvedoree.qzz.io> (https://desenvolvedoree.qzz.io)",
