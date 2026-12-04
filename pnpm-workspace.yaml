@@ -1,6 +1,6 @@
 pmOnFail: ignore
 
-# Changes to workspace overrides must regenerate the lockfile.
+# Changes to workspace overrides and package metadata must regenerate the lockfile.
 
 allowBuilds:
   esbuild: true
