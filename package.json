@@ -75,6 +75,7 @@
     "tsup": "^8.5.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
-    "vitepress": "1.6.4"
+    "vitepress": "1.6.4",
+    "pkg-pr-new": "0.0.95"
   }
 }
