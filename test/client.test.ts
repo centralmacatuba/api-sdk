@@ -25,6 +25,19 @@ describe("CentralMacatuba", () => {
     );
   });
 
+  it("accepts per-call options first for endpoints without query parameters", async () => {
+    const fetcher = vi.fn().mockResolvedValue(json({ status: "ok" }));
+    const api = new CentralMacatubaSDK({ fetch: fetcher });
+
+    await api.health.verificar({ timeoutMs: 1_000, headers: { "X-Request": "one" } });
+
+    expect(String(fetcher.mock.calls[0][0])).toBe(
+      "https://publica.api.centralmacatuba.qzz.io/",
+    );
+    const init = fetcher.mock.calls[0][1] as RequestInit;
+    expect(new Headers(init.headers).get("x-request")).toBe("one");
+  });
+
   it("keeps the exported public endpoint allowlist immutable", () => {
     expect(Object.isFrozen(PUBLIC_ENDPOINTS)).toBe(true);
     expect(Reflect.set(PUBLIC_ENDPOINTS, "0", "/")).toBe(false);
@@ -223,13 +236,9 @@ describe("CentralMacatuba", () => {
       credentials: "include",
     });
 
-    await client.request(
-      "/api/avisos/verificar",
-      undefined,
-      {
-        headers: { "X-Request": "one", "X-Shared": "override" },
-      },
-    );
+    await client.request("/api/avisos/verificar", {
+      headers: { "X-Request": "one", "X-Shared": "override" },
+    });
 
     const init = fetcher.mock.calls[0][1] as RequestInit;
     const headers = new Headers(init.headers);
