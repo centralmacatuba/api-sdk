@@ -12,11 +12,19 @@ const response = await api.requestWithMetadata("/api/servicos/pesquisar", {
   limit: 20,
 });
 
-const total = Number(response.headers.get("X-Total-Count") ?? 0);
-const totalPages = Number(response.headers.get("X-Total-Pages") ?? 0);
-const hasNextPage = response.headers.get("X-Has-Next-Page") === "true";
+const totalCountHeader = response.headers.get("X-Total-Count");
+const totalPagesHeader = response.headers.get("X-Total-Pages");
+const hasNextPageHeader = response.headers.get("X-Has-Next-Page");
 
-console.log(response.data, { total, totalPages, hasNextPage });
+const pagination = totalCountHeader === null || totalPagesHeader === null || hasNextPageHeader === null
+  ? undefined
+  : {
+      total: Number(totalCountHeader),
+      totalPages: Number(totalPagesHeader),
+      hasNextPage: hasNextPageHeader === "true",
+    };
+
+console.log(response.data, { pagination: pagination ?? "Metadados indisponíveis" });
 ```
 
 A API pode retornar estes cabeçalhos de paginação:
@@ -42,7 +50,11 @@ const primeira = await api.requestWithMetadata("/api/servicos/pesquisar", {
   limit: 20,
 });
 
-if (primeira.headers.get("X-Has-Next-Page") === "true") {
+const nextPageHeader = primeira.headers.get("X-Has-Next-Page");
+
+// Se o cabeçalho não estiver exposto por CORS, não conclua que a paginação terminou.
+// Nesse caso, permita tentar a próxima página e verifique se ela retorna resultados.
+if (nextPageHeader === "true" || nextPageHeader === null) {
   const proxima = await api.requestWithMetadata("/api/servicos/pesquisar", {
     page: 2,
     limit: 20,
@@ -54,4 +66,4 @@ if (primeira.headers.get("X-Has-Next-Page") === "true") {
 
 ## Navegadores e CORS
 
-Em aplicações executadas no navegador, o servidor da API precisa expor os cabeçalhos de paginação por meio de `Access-Control-Expose-Headers`. Se um cabeçalho não estiver exposto, `Headers.get()` poderá retornar `null` mesmo que o servidor o envie. Consulte a configuração CORS do ambiente da API.
+Em aplicações executadas no navegador, o servidor da API precisa expor os cabeçalhos de paginação por meio de `Access-Control-Expose-Headers`. Se um cabeçalho não estiver exposto, `Headers.get()` poderá retornar `null` mesmo que o servidor o envie. Consulte a configuração CORS do ambiente da API. Quando `X-Has-Next-Page` estiver indisponível, não o interprete como `false`: mantenha a navegação possível e, se optar por tentar a próxima página, trate uma página vazia como o fim dos resultados.
