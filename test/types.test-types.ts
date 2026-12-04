@@ -74,6 +74,10 @@ type CalendarGenerateHolidayIsTyped = Assert<
 
 function checkResourceTypes(api: import("../src/index.js").CentralMacatubaSDK) {
 
+  // Queryless endpoints accept per-call request options as their first argument.
+  void api.health.verificar({ timeoutMs: 1_000, headers: { "X-Test": "yes" } });
+  void api.avisos.verificar({ signal: new AbortController().signal });
+
   // Required query arguments must also be enforced on the public resource methods.
   // @ts-expect-error jornal search requires a query
   api.jornal.pesquisar();
