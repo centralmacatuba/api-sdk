@@ -269,13 +269,13 @@ Retorna os links correspondentes como array JSON. Se termo estiver vazio, retorn
 
 **verificar**
 
-Consulta links públicos. A função pendentes pode conter dados operacionais; seu acesso público deve ser revisado.
+Consulta links públicos ativos ou consulta um link por ID. A função `pendentes` não é exposta pela SDK até que a autorização desse modo seja confirmada na API.
 
 ### Parâmetros de consulta
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `funcao` | Não | "tudo" / "uma" / "pendentes" | Escolhe entre a lista de links ativos, um link por ID ou as solicitações pendentes. |
+| `funcao` | Não | "tudo" / "uma" | Escolhe entre a lista de links ativos ou a consulta de um link por ID. Solicitações pendentes não fazem parte da interface pública da SDK. |
 | `id` | Não | integer | ID obrigatório quando funcao=uma. |
 
 ### Resposta de sucesso (HTTP 200)

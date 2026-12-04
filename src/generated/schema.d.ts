@@ -229,7 +229,7 @@ export interface paths {
         };
         /**
          * verificar
-         * @description Consulta links públicos. A função pendentes pode conter dados operacionais; seu acesso público deve ser revisado.
+         * @description Consulta links públicos ativos ou consulta um link por ID. A função `pendentes` não é exposta pela SDK até que a autorização desse modo seja confirmada na API.
          */
         get: operations["links_verificar"];
         put?: never;
@@ -349,7 +349,7 @@ export interface paths {
         };
         /**
          * pesquisar
-         * @description Pesquisa páginas por título ou slug. q é obrigatório e não pode ser vazio. page e limit controlam a paginação.
+         * @description Pesquisa páginas por título ou slug. O schema declara `q` opcional, mas a implementação observada retorna erro quando `q` está ausente ou vazio. page e limit controlam a paginação.
          */
         get: operations["paginas_pesquisar"];
         put?: never;
@@ -2014,8 +2014,8 @@ export interface operations {
     links_verificar: {
         parameters: {
             query?: {
-                /** @description Escolhe entre a lista de links ativos, um link por ID ou as solicitações pendentes. */
-                funcao?: "tudo" | "uma" | "pendentes";
+                /** @description Escolhe entre a lista de links ativos ou a consulta de um link por ID. Solicitações pendentes não fazem parte da interface pública da SDK. */
+                funcao?: "tudo" | "uma";
                 /** @description ID obrigatório quando funcao=uma. */
                 id?: number;
             };
@@ -2751,6 +2751,7 @@ export interface operations {
     paginas_pesquisar: {
         parameters: {
             query?: {
+                /** @description Termo de pesquisa. O schema declara o parâmetro opcional; a implementação observada exige um valor não vazio. */
                 q?: string;
                 /** @description Número da página (base 1). Padrão: 1. */
                 page?: number;
