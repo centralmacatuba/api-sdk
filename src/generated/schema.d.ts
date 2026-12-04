@@ -133,7 +133,7 @@ export interface paths {
         };
         /**
          * verificar
-         * @description Consulta informações. funcao=tudo retorna lista paginada; funcao=uma exige id ou nome e retorna um registro ou null. Parâmetros ou função inválidos podem retornar um objeto de erro com HTTP 200; uma consulta individual sem correspondência pode retornar null com HTTP 200.
+         * @description Consulta informações. funcao=tudo retorna lista paginada; funcao=uma exige id ou nome e retorna um registro. Parâmetros inválidos retornam HTTP 400 e registro inexistente HTTP 404.
          */
         get: operations["informacoes_verificar"];
         put?: never;
@@ -2750,7 +2750,7 @@ export interface operations {
     };
     paginas_pesquisar: {
         parameters: {
-            query: {
+            query?: {
                 q?: string;
                 /** @description Número da página (base 1). Padrão: 1. */
                 page?: number;
