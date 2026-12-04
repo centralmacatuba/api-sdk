@@ -27,6 +27,9 @@ const client = new CentralMacatubaSDK();
 if (typeof client.jornal.pesquisar !== "function" || !Object.isFrozen(PUBLIC_ENDPOINTS)) {
   throw new Error("A exportação ESM do SDK não corresponde à interface pública esperada.");
 }
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+require.resolve("@centralmacatuba/api/openapi/openapi.json");
 JS
 
 node <<'JS'
@@ -36,6 +39,7 @@ const client = new CentralMacatubaSDK();
 if (typeof client.jornal.pesquisar !== "function" || !Object.isFrozen(PUBLIC_ENDPOINTS)) {
   throw new Error("A exportação CommonJS do SDK não corresponde à interface pública esperada.");
 }
+require.resolve("@centralmacatuba/api/openapi/openapi.json");
 JS
 
 cat > consumer.mts <<'TS'
