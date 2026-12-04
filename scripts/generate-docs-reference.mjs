@@ -83,7 +83,10 @@ const descriptionRewrites = new Map([
 ]);
 
 function formatDescription(description) {
-  return descriptionRewrites.get(description) ?? description;
+  const formatted = descriptionRewrites.get(description) ?? description;
+  // OpenAPI descriptions are external input. Escape raw HTML so generated
+  // Markdown cannot publish active markup or scriptable HTML in VitePress.
+  return formatted.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
 const lines = [
