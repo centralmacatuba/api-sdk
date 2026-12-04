@@ -18,7 +18,7 @@ Este SDK é mantido no âmbito desse projeto independente. O nome Central Macatu
 
 ## Instalação
 
-> **Atenção:** a versão `0.1.0` ainda não foi publicada. Os comandos abaixo só funcionarão depois que a primeira publicação estiver disponível no registry escolhido.
+> **Atenção:** a versão de bootstrap `0.0.1` ainda não foi publicada. Os comandos abaixo só funcionarão depois que essa publicação inicial estiver disponível; a primeira versão estável prevista é `0.1.0`.
 
 Por padrão, o escopo `@centralmacatuba` usa o npm Registry:
 
@@ -188,7 +188,7 @@ pnpm changeset
 
 Selecione `patch`, `minor` ou `major` conforme o impacto da mudança e inclua o arquivo gerado em `.changeset/`. O workflow **Release** na branch `principal` reúne as alterações em um PR de versionamento. Depois da revisão e do merge desse PR, o workflow valida e publica a versão no npm Registry e no GitHub Packages, cria a tag Git e registra a GitHub Release. A publicação no GitHub Packages é reconciliada pela versão exata disponível no npm, de modo que uma nova execução possa completar uma publicação parcial sem tentar publicar novamente a mesma versão.
 
-A publicação no npm usa Trusted Publishing (OIDC), sem token permanente. Configure o Trusted Publisher para o repositório `centralmacatuba/api-sdk` e para o workflow `release.yml`. O workflow permanece desabilitado até a variável de repositório `NPM_RELEASE_ENABLED` receber o valor `true`. Antes da primeira publicação, configure o Trusted Publisher no npm para o repositório `centralmacatuba/api-sdk` e o workflow `release.yml`, habilite **Allow npm publish** e confira as permissões do workflow. Depois, habilite `NPM_RELEASE_ENABLED=true`. A primeira publicação da versão `0.1.0` deverá ocorrer pelo próprio workflow usando OIDC; não publique manualmente a mesma versão, pois isso impediria validar o fluxo de Trusted Publishing para essa versão. Se o Trusted Publisher tiver sido configurado a partir de 3 de setembro de 2026, confira também se a opção **Allow npm publish** está habilitada; sem ela, o fluxo `changeset publish` não poderá executar `npm publish`.
+A publicação no npm usa Trusted Publishing (OIDC), sem token permanente. Como o npm só permite configurar um Trusted Publisher depois que o pacote já existe, faça uma única publicação de bootstrap da versão `0.0.1`: entre na conta npm com `npm login`, gere o pacote com `pnpm build` e publique com `npm publish --access public --otp=<codigo-2FA>`. Essa etapa é manual e exige autenticação interativa com 2FA; nunca grave tokens ou códigos no repositório. Em seguida, configure o Trusted Publisher para `centralmacatuba/api-sdk` e o workflow `release.yml`, habilite **Allow npm publish** e defina `NPM_RELEASE_ENABLED=true`. O changeset `minor` elevará `0.0.1` para `0.1.0`, e essa primeira versão estável será publicada pelo workflow usando OIDC. Não publique `0.1.0` manualmente. Se o Trusted Publisher tiver sido configurado a partir de 3 de setembro de 2026, confira também se **Allow npm publish** está habilitado.
 
 O pacote do GitHub Packages pode exigir ajuste de visibilidade após a primeira publicação. Se a intenção for disponibilizá-lo publicamente, confira as configurações do pacote em **GitHub → Packages → Package settings** e defina a visibilidade como **Public**.
 
