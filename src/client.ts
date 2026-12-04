@@ -63,6 +63,12 @@ export const PUBLIC_ENDPOINTS = Object.freeze([
 
 const PUBLIC_ENDPOINT_SET: ReadonlySet<string> = new Set(PUBLIC_ENDPOINTS);
 
+const NO_QUERY_ENDPOINTS: ReadonlySet<string> = new Set([
+  "/api/avisos/verificar",
+  "/api/dominios/verificar",
+  "/",
+]);
+
 export type PublicEndpoint = (typeof PUBLIC_ENDPOINTS)[number];
 
 /** Serializes query values, preserving repeated keys and omitting nullish values. */
@@ -207,10 +213,15 @@ export class CentralMacatuba {
       throw new CentralMacatubaError("Endpoint não permitido. Use somente rotas da allowlist pública.");
     }
 
-    const [query, requestOptions] = args as [
-      object | undefined,
+    const [firstArg, secondArg] = args as [
+      object | RequestOptions | undefined,
       RequestOptions | undefined,
     ];
+    const hasQuery = !NO_QUERY_ENDPOINTS.has(endpoint);
+    const query = hasQuery ? firstArg : undefined;
+    // Queryless endpoints accept RequestOptions as their first argument.
+    // Keep the previous (undefined, options) form working for compatibility.
+    const requestOptions = hasQuery ? secondArg : firstArg ?? secondArg;
     const options = requestOptions ?? {};
     const url = `${this.baseUrl}${endpoint}${queryString(query)}`;
     const headers = new Headers(this.defaultHeaders);
