@@ -221,7 +221,7 @@ export class CentralMacatuba {
     const query = hasQuery ? firstArg : undefined;
     // Queryless endpoints accept RequestOptions as their first argument.
     // Keep the previous (undefined, options) form working for compatibility.
-    const requestOptions = hasQuery ? secondArg : firstArg ?? secondArg;
+    const requestOptions = (hasQuery ? secondArg : firstArg ?? secondArg) as RequestOptions | undefined;
     const options = requestOptions ?? {};
     const url = `${this.baseUrl}${endpoint}${queryString(query)}`;
     const headers = new Headers(this.defaultHeaders);
