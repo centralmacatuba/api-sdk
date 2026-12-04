@@ -27,6 +27,7 @@ type MapaSearchTermIsOptional = Assert<Equal<IsRequired<MapaQuery, "q">, false>>
 
 type RedirectQuery = EndpointQuery<"/api/redicionador/verificar">;
 type RedirectUrlIsRequired = Assert<IsRequired<RedirectQuery, "url">>;
+type RedirectHostIsRequired = Assert<IsRequired<RedirectQuery, "host">>;
 
 type DocsQuery = EndpointQuery<"/api/servicos/docs/verificar">;
 type DocsSlugIsRequired = Assert<IsRequired<DocsQuery, "slug">>;
@@ -90,7 +91,7 @@ function checkResourceTypes(api: import("../src/index.js").CentralMacatubaSDK) {
 
   void api.jornal.pesquisar({ q: "Macatuba", filtro: "titulo" });
   void api.mapa.pesquisar({ q: "Macatuba" });
-  void api.redicionador.verificar({ url: "pagina" });
+  void api.redicionador.verificar({ url: "pagina", host: "example.test" });
   void api.servicos.docs.verificar({ slug: "documento" });
   void api.servicos.streaming.pesquisar({ tipo: "radio" });
   void api.servicos.streaming.verificar({ tipo: "tv" });
