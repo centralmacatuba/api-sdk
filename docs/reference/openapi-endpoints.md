@@ -30,6 +30,7 @@ Retorna aviso quando há exatamente um aviso ativo; caso contrário, retorna a l
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -59,6 +60,7 @@ Retorna a data consultada, o dia da semana, se é fim de semana e os eventos ati
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -87,6 +89,7 @@ Calendário anual no formato solicitado: JSON, PDF ou PNG.
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -112,6 +115,7 @@ Retorna o momento da última atualização e a lista de sites/domínios monitora
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -142,6 +146,7 @@ Lista informações que correspondem ao parâmetro p e ao filtro solicitado; sem
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -173,6 +178,7 @@ funcao=tudo retorna uma lista; funcao=uma retorna um registro ou null, e parâme
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -203,6 +209,7 @@ Retorna o envelope de resultados da pesquisa. q ausente ou vazio retorna HTTP 40
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -233,6 +240,7 @@ funcao=todas lista notícias; funcao=uma com id positivo retorna uma notícia. O
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -262,6 +270,7 @@ Retorna os links correspondentes como array JSON. Se termo estiver vazio, retorn
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -269,18 +278,18 @@ Retorna os links correspondentes como array JSON. Se termo estiver vazio, retorn
 
 **verificar**
 
-Consulta links públicos ativos ou consulta um link por ID. A função `pendentes` não é exposta pela SDK até que a autorização desse modo seja confirmada na API.
+Consulta links públicos. A função pendentes pode conter dados operacionais; seu acesso público deve ser revisado.
 
 ### Parâmetros de consulta
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `funcao` | Não | "tudo" / "uma" | Escolhe entre a lista de links ativos ou a consulta de um link por ID. Solicitações pendentes não fazem parte da interface pública da SDK. |
+| `funcao` | Não | "tudo" / "uma" / "pendentes" | Escolhe entre a lista de links ativos, um link por ID ou as solicitações pendentes. |
 | `id` | Não | integer | ID obrigatório quando funcao=uma. |
 
 ### Resposta de sucesso (HTTP 200)
 
-Retorna a lista de links ativos ou um link individual, conforme o parâmetro funcao. Os registros incluem o campo status; solicitações pendentes não fazem parte da interface pública da SDK.
+Retorna a lista de links, um link individual ou as solicitações pendentes, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação.
 
 ### Respostas adicionais
 
@@ -290,6 +299,7 @@ Retorna a lista de links ativos ou um link individual, conforme o parâmetro fun
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Link solicitado não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno ao consultar links. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -325,6 +335,7 @@ Retorna pontos encontrados e o total de registros que correspondem à pesquisa e
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -356,6 +367,7 @@ Retorna mapas quando tipo=mapas; nos demais casos retorna pontos filtrados, semp
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -386,6 +398,7 @@ Retorna uma lista de novidades que correspondem ao termo q; o PHP permite no má
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
 | 422 | O termo de pesquisa excede 200 caracteres. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -416,6 +429,7 @@ funcao=tudo retorna uma lista; funcao=uma com id válido retorna um registro. Er
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -423,13 +437,13 @@ funcao=tudo retorna uma lista; funcao=uma com id válido retorna um registro. Er
 
 **pesquisar**
 
-Pesquisa páginas por título ou slug. O schema declara `q` opcional, mas a implementação observada retorna erro quando `q` está ausente ou vazio. page e limit controlam a paginação.
+Pesquisa páginas por título ou slug. q é obrigatório e não pode ser vazio. page e limit controlam a paginação.
 
 ### Parâmetros de consulta
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `q` | Não | string | Termo de pesquisa. O schema declara o parâmetro opcional; a implementação observada exige um valor não vazio. |
+| `q` | Não | string | — |
 | `page` | Não | integer | Número da página (base 1). Padrão: 1. |
 | `limit` | Não | integer | Quantidade máxima de registros por página. Padrão: 20; máximo: 100. |
 
@@ -445,6 +459,7 @@ Retorna total de correspondências e os resultados da página solicitada. A pagi
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -472,6 +487,7 @@ Consulta por id quando id é positivo; sem id válido, retorna o contexto de pá
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -500,6 +516,7 @@ Verifica se o slug derivado de url existe e se o domínio do cliente está autor
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -533,6 +550,7 @@ Lista, consulta ou pesquisa serviços, conforme funcao. O formato de sucesso é 
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
 | 422 | O termo de pesquisa excede 200 caracteres quando funcao=pesquisar. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -565,6 +583,7 @@ Retorna cursos públicos filtrados, no envelope status/total/itens. A paginaçã
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -593,6 +612,7 @@ Retorna cursos públicos filtrados por categoria e slug, no envelope status/tota
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -624,6 +644,7 @@ Retorna documentos públicos filtrados, no envelope status/total/itens. A pagina
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -651,6 +672,7 @@ Retorna o documento público correspondente ao slug.
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -681,6 +703,7 @@ Retorna jogos correspondentes aos filtros de pesquisa. A paginação é informad
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -710,6 +733,7 @@ Consulta um jogo por id, nome ou slug; sem identificador, retorna HTTP 400, e jo
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -741,6 +765,7 @@ Retorna os registros ativos que correspondem à busca. Os campos usados na pesqu
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno ao pesquisar o catálogo de streaming. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -772,6 +797,7 @@ Lista itens ativos ou consulta um item por ID. Tipos suportados: radio, tv, vod,
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Item ativo não encontrado para funcao=uma. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno ao consultar o catálogo de streaming. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -799,6 +825,7 @@ Retorna transmissões ao vivo e transmissões agendadas consultadas no YouTube.
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -833,6 +860,7 @@ Lista alertas SOS e informa se o cliente declarou a preferência de notificaçã
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -846,7 +874,8 @@ Consulta dados meteorológicos com filtros opcionais source, start e end. A list
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `source` | Não | string | Filtra os registros pela origem (source) armazenada no banco. |
+| `source` | Não | string | Filtra os registros pela origem (source) armazenada no banco. Prefira o alias `provedor`; se ambos forem informados, precisam concordar. |
+| `provedor` | Não | "openweathermap" / "weatherapi" / "visualcrossing" / "tomorrowio" / "meteostat" / "inmet" / "todos" | Alias amigável de `source`: filtra pelo provedor meteorológico (openweathermap, weatherapi, visualcrossing, tomorrowio, meteostat ou inmet). `todos` significa sem filtro de provedor. Valor fora da lista, ou combinação conflitante com `source`, retorna HTTP 400. |
 | `start` | Não | string | Data/hora inclusiva no formato YYYY-MM-DD ou YYYY-MM-DD HH:MM:SS. |
 | `end` | Não | string | Data/hora inclusiva no formato YYYY-MM-DD ou YYYY-MM-DD HH:MM:SS. |
 | `page` | Não | integer | Página da listagem (base 1). Padrão 1; ignorado em consultas individuais. |
@@ -864,6 +893,7 @@ Consulta dados meteorológicos. Falhas de banco são respondidas com HTTP 500. P
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 
@@ -909,6 +939,7 @@ Lista paginada de serviços.
 | 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
 | 422 | Termo de pesquisa excede 200 caracteres. |
+| 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
 

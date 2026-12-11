@@ -229,7 +229,7 @@ export interface paths {
         };
         /**
          * verificar
-         * @description Consulta links públicos ativos ou consulta um link por ID. A função `pendentes` não é exposta pela SDK até que a autorização desse modo seja confirmada na API.
+         * @description Consulta links públicos. A função pendentes pode conter dados operacionais; seu acesso público deve ser revisado.
          */
         get: operations["links_verificar"];
         put?: never;
@@ -349,7 +349,7 @@ export interface paths {
         };
         /**
          * pesquisar
-         * @description Pesquisa páginas por título ou slug. O schema declara `q` opcional, mas a implementação observada retorna erro quando `q` está ausente ou vazio. page e limit controlam a paginação.
+         * @description Pesquisa páginas por título ou slug. q é obrigatório e não pode ser vazio. page e limit controlam a paginação.
          */
         get: operations["paginas_pesquisar"];
         put?: never;
@@ -767,6 +767,112 @@ export interface components {
                 tempo: number | string | null;
             };
         };
+        /** @description Envelope canônico de sucesso para respostas em objeto. Os endpoints legados mantêm seus formatos próprios (ver os schemas específicos, ex. TempoVerificarResponse, MapaPesquisarResponse, JornalVerificarResponse e NovidadesVerificarResponse, que podem retornar lista ou objeto sem este envelope); por isso nenhum campo é obrigatório aqui e propriedades adicionais são permitidas. Erros usam ApiErrorResponse. */
+        ApiSuccessResponse: {
+            /** @enum {string} */
+            status?: "sucesso" | "ok";
+            sucesso?: boolean;
+            message?: string;
+            cidade?: string;
+            total?: number;
+            quantidade?: number;
+            paginacao?: components["schemas"]["PaginationInfo"];
+            dados?: {
+                [key: string]: unknown;
+            }[];
+            resultados?: {
+                [key: string]: unknown;
+            }[];
+        } & {
+            [key: string]: unknown;
+        };
+        PaginationInfo: {
+            pagina: number;
+            limite: number;
+            total: number;
+        };
+        /** @description Registro da tabela tempo. Valores numéricos podem vir como string do PDO/MySQL. */
+        TempoRegistro: {
+            id?: number | string;
+            source?: string;
+            temperature?: number | string | null;
+            humidity?: number | string | null;
+            wind_speed?: number | string | null;
+            wind_dir?: number | string | null;
+            pressure?: number | string | null;
+            rain?: number | string | null;
+            timestamp?: string;
+        } & {
+            [key: string]: unknown;
+        };
+        TempoVerificarResponse: {
+            /** @constant */
+            status: "sucesso";
+            /** @constant */
+            cidade: "Macatuba";
+            total: number;
+            quantidade: number;
+            paginacao: components["schemas"]["PaginationInfo"];
+            dados: components["schemas"]["TempoRegistro"][];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Ponto de mapa_pontos retornado por mapa/pesquisar. */
+        MapaPonto: {
+            id?: number | string;
+            nome?: string | null;
+            descricao?: string | null;
+            tipo?: string | null;
+            criador?: string | null;
+            latitude?: number | string | null;
+            longitude?: number | string | null;
+            verificado?: string | number | boolean | null;
+            feito?: string | number | boolean | null;
+            criado_em?: string | null;
+            atualizado_em?: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        MapaPesquisarResponse: {
+            /** @constant */
+            sucesso: true;
+            pesquisa: string;
+            filtro: string;
+            zoom: number;
+            quantidade: number;
+            total: number;
+            resultados: components["schemas"]["MapaPonto"][];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Notícia de jornal_noticias. Na listagem (funcao=todas) o conteúdo vem em 'texto' e a data em 'data'; na consulta individual (funcao=uma) vêm 'conteudo' e 'data_publicacao'. */
+        JornalNoticia: {
+            id?: number | string;
+            criador?: string | null;
+            titulo?: string | null;
+            subtitulo?: string | null;
+            conteudo?: string | null;
+            texto?: string | null;
+            data_publicacao?: string | null;
+            data?: string | null;
+            feito?: string | null;
+            verificado?: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description funcao=todas retorna lista de notícias; funcao=uma retorna uma notícia. */
+        JornalVerificarResponse: components["schemas"]["JornalNoticia"][] | components["schemas"]["JornalNoticia"];
+        /** @description Registro de novidades retornado por novidades/verificar. */
+        Novidade: {
+            id?: number | string;
+            titulo?: string | null;
+            conteudo?: string | null;
+            data?: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description funcao=tudo retorna lista de novidades; funcao=uma retorna uma novidade. */
+        NovidadesVerificarResponse: components["schemas"]["Novidade"][] | components["schemas"]["Novidade"];
     };
     responses: never;
     parameters: never;
@@ -842,6 +948,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -989,6 +1106,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -1127,6 +1255,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -1250,6 +1389,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -1388,6 +1538,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -1529,6 +1690,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -1677,6 +1849,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -1764,11 +1947,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[] | {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["JornalVerificarResponse"];
                 };
             };
             /** @description Caminho inválido detectado pelo gateway ou parâmetro inválido conforme a validação específica do endpoint. */
@@ -1815,6 +1994,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -1958,6 +2148,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -2014,8 +2215,8 @@ export interface operations {
     links_verificar: {
         parameters: {
             query?: {
-                /** @description Escolhe entre a lista de links ativos ou a consulta de um link por ID. Solicitações pendentes não fazem parte da interface pública da SDK. */
-                funcao?: "tudo" | "uma";
+                /** @description Escolhe entre a lista de links ativos, um link por ID ou as solicitações pendentes. */
+                funcao?: "tudo" | "uma" | "pendentes";
                 /** @description ID obrigatório quando funcao=uma. */
                 id?: number;
             };
@@ -2025,7 +2226,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Retorna a lista de links ativos ou um link individual, conforme o parâmetro funcao. Os registros incluem o campo status; solicitações pendentes não fazem parte da interface pública da SDK. */
+            /** @description Retorna a lista de links, um link individual ou as solicitações pendentes, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2092,6 +2293,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno ao consultar links. */
@@ -2192,18 +2404,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        /** @constant */
-                        sucesso: true;
-                        pesquisa: string;
-                        filtro: string;
-                        zoom: number;
-                        quantidade: number;
-                        total: number;
-                        resultados: {
-                            [key: string]: unknown;
-                        }[];
-                    };
+                    "application/json": components["schemas"]["MapaPesquisarResponse"];
                 };
             };
             /** @description Caminho inválido detectado pelo gateway ou parâmetro inválido conforme a validação específica do endpoint. */
@@ -2250,6 +2451,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -2404,6 +2616,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -2555,6 +2778,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -2642,11 +2876,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[] | {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["NovidadesVerificarResponse"];
                 };
             };
             /** @description Caminho inválido detectado pelo gateway ou parâmetro inválido conforme a validação específica do endpoint. */
@@ -2693,6 +2923,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -2751,7 +2992,6 @@ export interface operations {
     paginas_pesquisar: {
         parameters: {
             query?: {
-                /** @description Termo de pesquisa. O schema declara o parâmetro opcional; a implementação observada exige um valor não vazio. */
                 q?: string;
                 /** @description Número da página (base 1). Padrão: 1. */
                 page?: number;
@@ -2839,6 +3079,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -2977,6 +3228,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -3107,6 +3369,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -3264,6 +3537,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -3409,6 +3693,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -3534,6 +3829,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -3680,6 +3986,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -3803,6 +4120,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -3947,6 +4275,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -4072,6 +4411,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -4219,6 +4569,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno ao pesquisar o catálogo de streaming. */
@@ -4380,6 +4741,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno ao consultar o catálogo de streaming. */
             500: {
                 headers: {
@@ -4509,6 +4881,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -4655,6 +5038,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
                 headers: {
@@ -4711,8 +5105,10 @@ export interface operations {
     tempo_verificar: {
         parameters: {
             query?: {
-                /** @description Filtra os registros pela origem (source) armazenada no banco. */
+                /** @description Filtra os registros pela origem (source) armazenada no banco. Prefira o alias `provedor`; se ambos forem informados, precisam concordar. */
                 source?: string;
+                /** @description Alias amigável de `source`: filtra pelo provedor meteorológico (openweathermap, weatherapi, visualcrossing, tomorrowio, meteostat ou inmet). `todos` significa sem filtro de provedor. Valor fora da lista, ou combinação conflitante com `source`, retorna HTTP 400. */
+                provedor?: "openweathermap" | "weatherapi" | "visualcrossing" | "tomorrowio" | "meteostat" | "inmet" | "todos";
                 /** @description Data/hora inclusiva no formato YYYY-MM-DD ou YYYY-MM-DD HH:MM:SS. */
                 start?: string;
                 /** @description Data/hora inclusiva no formato YYYY-MM-DD ou YYYY-MM-DD HH:MM:SS. */
@@ -4746,22 +5142,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        /** @constant */
-                        status: "sucesso";
-                        /** @constant */
-                        cidade: "Macatuba";
-                        total: number;
-                        dados: {
-                            [key: string]: unknown;
-                        }[];
-                        quantidade: number;
-                        paginacao: {
-                            pagina: number;
-                            limite: number;
-                            total: number;
-                        };
-                    };
+                    "application/json": components["schemas"]["TempoVerificarResponse"];
                 };
             };
             /** @description Caminho inválido detectado pelo gateway ou parâmetro inválido conforme a validação específica do endpoint. */
@@ -4808,6 +5189,17 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
@@ -5012,6 +5404,17 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. */
+            429: {
+                headers: {
+                    /** @description Segundos até o fim da janela atual de rate limiting. */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
             };
             /** @description Erro interno no endpoint PHP ou no serviço de dados. */
             500: {
