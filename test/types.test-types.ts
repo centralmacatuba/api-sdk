@@ -23,7 +23,7 @@ type JornalFilterIsRestricted = Assert<
 >;
 
 type LinksQuery = EndpointQuery<"/api/links/verificar">;
-type LinksFunction = Assert<Equal<NonNullable<LinksQuery["funcao"]>, "tudo" | "uma">>;
+type LinksFunction = Assert<Equal<NonNullable<LinksQuery["funcao"]>, "tudo" | "uma" | "pendentes">>;
 
 type PagesQuery = EndpointQuery<"/api/paginas/pesquisar">;
 type PagesSearchTermIsOptional = Assert<Equal<IsRequired<PagesQuery, "q">, false>>;
@@ -88,8 +88,7 @@ function checkResourceTypes(api: import("../src/index.js").CentralMacatubaSDK) {
   api.mapa.pesquisar({});
   api.paginas.pesquisar({});
   void api.links.verificar({ funcao: "tudo" });
-  // @ts-expect-error pending link requests are not part of the public SDK contract
-  api.links.verificar({ funcao: "pendentes" });
+  void api.links.verificar({ funcao: "pendentes" });
   // @ts-expect-error redirect verification requires url
   api.redicionador.verificar({});
   // @ts-expect-error document verification requires slug
