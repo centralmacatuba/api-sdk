@@ -875,7 +875,7 @@ Consulta dados meteorológicos com filtros opcionais source, start e end. A list
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
 | `source` | Não | string | Filtra os registros pela origem (source) armazenada no banco. Prefira o alias `provedor`; se ambos forem informados, precisam concordar. |
-| `provedor` | Não | "openweathermap" / "weatherapi" / "visualcrossing" / "tomorrowio" / "meteostat" / "inmet" / "todos" | Alias amigável de `source`: filtra pelo provedor meteorológico (openweathermap, weatherapi, visualcrossing, tomorrowio, meteostat ou inmet). `todos` significa sem filtro de provedor. Valor fora da lista, ou combinação conflitante com `source`, retorna HTTP 400. |
+| `provedor` | Não | "openweathermap" / "weatherapi" / "visualcrossing" / "tomorrowio" / "meteostat" / "inmet" / "todos" | Alias amigável de `source`: filtra pelo provedor meteorológico (openweathermap, weatherapi, visualcrossing, tomorrowio, meteostat ou inmet). `todos` significa sem filtro de provedor. A caixa não é significativa (`provedor=INMET` e `source=inmet` concordam). Valor fora da lista, ou combinação conflitante com `source`, retorna HTTP 400. |
 | `start` | Não | string | Data/hora inclusiva no formato YYYY-MM-DD ou YYYY-MM-DD HH:MM:SS. |
 | `end` | Não | string | Data/hora inclusiva no formato YYYY-MM-DD ou YYYY-MM-DD HH:MM:SS. |
 | `page` | Não | integer | Página da listagem (base 1). Padrão 1; ignorado em consultas individuais. |

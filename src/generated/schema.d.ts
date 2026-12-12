@@ -5107,7 +5107,7 @@ export interface operations {
             query?: {
                 /** @description Filtra os registros pela origem (source) armazenada no banco. Prefira o alias `provedor`; se ambos forem informados, precisam concordar. */
                 source?: string;
-                /** @description Alias amigável de `source`: filtra pelo provedor meteorológico (openweathermap, weatherapi, visualcrossing, tomorrowio, meteostat ou inmet). `todos` significa sem filtro de provedor. Valor fora da lista, ou combinação conflitante com `source`, retorna HTTP 400. */
+                /** @description Alias amigável de `source`: filtra pelo provedor meteorológico (openweathermap, weatherapi, visualcrossing, tomorrowio, meteostat ou inmet). `todos` significa sem filtro de provedor. A caixa não é significativa (`provedor=INMET` e `source=inmet` concordam). Valor fora da lista, ou combinação conflitante com `source`, retorna HTTP 400. */
                 provedor?: "openweathermap" | "weatherapi" | "visualcrossing" | "tomorrowio" | "meteostat" | "inmet" | "todos";
                 /** @description Data/hora inclusiva no formato YYYY-MM-DD ou YYYY-MM-DD HH:MM:SS. */
                 start?: string;
