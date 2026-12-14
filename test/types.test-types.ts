@@ -23,7 +23,7 @@ type JornalFilterIsRestricted = Assert<
 >;
 
 type LinksQuery = EndpointQuery<"/api/links/verificar">;
-type LinksFunction = Assert<Equal<NonNullable<LinksQuery["funcao"]>, "tudo" | "uma" | "pendentes">>;
+type LinksFunction = Assert<Equal<NonNullable<LinksQuery["funcao"]>, "tudo" | "uma">>;
 
 type PagesQuery = EndpointQuery<"/api/paginas/pesquisar">;
 type PagesSearchTermIsOptional = Assert<Equal<IsRequired<PagesQuery, "q">, false>>;
@@ -33,7 +33,7 @@ type MapaSearchTermIsOptional = Assert<Equal<IsRequired<MapaQuery, "q">, false>>
 
 type RedirectQuery = EndpointQuery<"/api/redicionador/verificar">;
 type RedirectUrlIsRequired = Assert<IsRequired<RedirectQuery, "url">>;
-type RedirectHostIsRequired = Assert<IsRequired<RedirectQuery, "host">>;
+type RedirectHostIsOptional = Assert<Equal<IsRequired<RedirectQuery, "host">, false>>;
 
 type DocsQuery = EndpointQuery<"/api/servicos/docs/verificar">;
 type DocsSlugIsRequired = Assert<IsRequired<DocsQuery, "slug">>;
@@ -88,6 +88,7 @@ function checkResourceTypes(api: import("../src/index.js").CentralMacatubaSDK) {
   api.mapa.pesquisar({});
   api.paginas.pesquisar({});
   void api.links.verificar({ funcao: "tudo" });
+  // @ts-expect-error pending link suggestions are not part of the public API
   void api.links.verificar({ funcao: "pendentes" });
   // @ts-expect-error redirect verification requires url
   api.redicionador.verificar({});
