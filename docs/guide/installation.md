@@ -1,9 +1,5 @@
 # Instalação
 
-::: warning Publicação inicial pendente
-A versão de bootstrap `0.0.1` ainda não foi publicada. Os comandos de instalação pelos registries só funcionarão depois dessa publicação; a primeira versão estável prevista é `0.1.0`.
-:::
-
 ## npm Registry
 
 Por padrão, o escopo `@centralmacatuba` utiliza o npm Registry:
