@@ -92,6 +92,7 @@ Calendário anual no formato solicitado: JSON, PDF ou PNG.
 | 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
+| 503 | Geração de PDF temporariamente indisponível (biblioteca Dompdf não disponível no servidor), para formato=pdf. |
 
 ## GET `/api/dominios/verificar`
 
@@ -278,18 +279,18 @@ Retorna os links correspondentes como array JSON. Se termo estiver vazio, retorn
 
 **verificar**
 
-Consulta links públicos. A função pendentes pode conter dados operacionais; seu acesso público deve ser revisado.
+Consulta links públicos. Somente funcao=tudo e funcao=uma são públicos; as solicitações pendentes de moderação não são expostas pela API pública.
 
 ### Parâmetros de consulta
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `funcao` | Não | "tudo" / "uma" / "pendentes" | Escolhe entre a lista de links ativos, um link por ID ou as solicitações pendentes. |
+| `funcao` | Não | "tudo" / "uma" | Escolhe entre a lista de links ou um link por ID. Solicitações pendentes não fazem parte da API pública. |
 | `id` | Não | integer | ID obrigatório quando funcao=uma. |
 
 ### Resposta de sucesso (HTTP 200)
 
-Retorna a lista de links, um link individual ou as solicitações pendentes, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação.
+Retorna a lista de links ou um link individual, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação.
 
 ### Respostas adicionais
 
@@ -501,8 +502,8 @@ Verifica se um slug existe e se está autorizado para o host original encaminhad
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
-| `url` | Sim | string | — |
-| `host` | Sim | string | Host original da página que iniciou o redirecionamento. |
+| `url` | Sim | string | Slug do redirecionamento (identificador cadastrado), não uma URL completa. |
+| `host` | Não | string | Host original da página que iniciou o redirecionamento. Só é validado quando o slug existe: nesse caso é obrigatório e deve ser um host centralmacatuba.qzz.io ou centralmacatuba.dpdns.org (400 invalid_host se ausente ou inválido), mesmo quando o redirecionamento é allowed_all. Se o slug não existir, a resposta é exists=false sem validar o host. |
 
 ### Resposta de sucesso (HTTP 200)
 
@@ -809,9 +810,7 @@ Consulta informações do streaming ao vivo.
 
 ### Parâmetros de consulta
 
-| Parâmetro | Obrigatório | Tipo | Descrição |
-|---|---:|---|---|
-| `funcao` | Não | string | — |
+Esta operação não declara parâmetros de consulta.
 
 ### Resposta de sucesso (HTTP 200)
 
@@ -828,6 +827,7 @@ Retorna transmissões ao vivo e transmissões agendadas consultadas no YouTube.
 | 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
+| 503 | Serviço de streaming ao vivo não configurado ou temporariamente indisponível. |
 
 ## GET `/api/sos/listar_alertas`
 
@@ -911,6 +911,12 @@ Esta operação não declara parâmetros de consulta.
 
 Gateway disponível.
 
+### Respostas adicionais
+
+| HTTP | Descrição |
+|---:|---|
+| 403 | Domínio não autorizado pelo gateway. |
+
 ## GET `/api/servicos/pesquisar`
 
 **Pesquisar serviços do catálogo**
@@ -936,7 +942,6 @@ Lista paginada de serviços.
 |---:|---|
 | 400 | Caminho inválido detectado pelo gateway ou parâmetro inválido conforme a validação específica do endpoint. |
 | 403 | Domínio ou acesso não autorizado pelo gateway. |
-| 404 | Rota ou recurso não encontrado. |
 | 405 | Método não permitido para a operação de consulta. O endpoint aceita GET; o gateway trata HEAD separadamente, sem encaminhar a consulta. |
 | 422 | Termo de pesquisa excede 200 caracteres. |
 | 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |

@@ -229,7 +229,7 @@ export interface paths {
         };
         /**
          * verificar
-         * @description Consulta links públicos. A função pendentes pode conter dados operacionais; seu acesso público deve ser revisado.
+         * @description Consulta links públicos. Somente funcao=tudo e funcao=uma são públicos; as solicitações pendentes de moderação não são expostas pela API pública.
          */
         get: operations["links_verificar"];
         put?: never;
@@ -1288,6 +1288,17 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
+            /** @description Geração de PDF temporariamente indisponível (biblioteca Dompdf não disponível no servidor), para formato=pdf. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
             /** @description Resposta de erro. O código HTTP e o formato do corpo dependem do endpoint e da condição de erro. */
             default: {
                 headers: {
@@ -2215,8 +2226,8 @@ export interface operations {
     links_verificar: {
         parameters: {
             query?: {
-                /** @description Escolhe entre a lista de links ativos, um link por ID ou as solicitações pendentes. */
-                funcao?: "tudo" | "uma" | "pendentes";
+                /** @description Escolhe entre a lista de links ou um link por ID. Solicitações pendentes não fazem parte da API pública. */
+                funcao?: "tudo" | "uma";
                 /** @description ID obrigatório quando funcao=uma. */
                 id?: number;
             };
@@ -2226,7 +2237,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Retorna a lista de links, um link individual ou as solicitações pendentes, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação. */
+            /** @description Retorna a lista de links ou um link individual, conforme o parâmetro funcao. Os registros incluem o campo status; o filtro de ativos não é aplicado por esta operação. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -3295,9 +3306,10 @@ export interface operations {
     redicionador_verificar: {
         parameters: {
             query: {
+                /** @description Slug do redirecionamento (identificador cadastrado), não uma URL completa. */
                 url: string;
-                /** @description Host original da página que iniciou o redirecionamento. */
-                host: string;
+                /** @description Host original da página que iniciou o redirecionamento. Só é validado quando o slug existe: nesse caso é obrigatório e deve ser um host centralmacatuba.qzz.io ou centralmacatuba.dpdns.org (400 invalid_host se ausente ou inválido), mesmo quando o redirecionamento é allowed_all. Se o slug não existir, a resposta é exists=false sem validar o host. */
+                host?: string;
             };
             header?: never;
             path?: never;
@@ -4810,9 +4822,7 @@ export interface operations {
     };
     servicos_streaming_live_verificar: {
         parameters: {
-            query?: {
-                funcao?: string;
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -4907,6 +4917,17 @@ export interface operations {
             };
             /** @description Falha do gateway ao encaminhar a requisição ao serviço privado. */
             502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    } | components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Serviço de streaming ao vivo não configurado ou temporariamente indisponível. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5279,6 +5300,15 @@ export interface operations {
                     };
                 };
             };
+            /** @description Domínio não autorizado pelo gateway. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
         };
     };
     head_api_publica_health: {
@@ -5296,6 +5326,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Domínio não autorizado pelo gateway. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
             };
         };
     };
@@ -5365,17 +5404,6 @@ export interface operations {
             };
             /** @description Domínio ou acesso não autorizado pelo gateway. */
             403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    } | components["schemas"]["ApiErrorResponse"];
-                };
-            };
-            /** @description Rota ou recurso não encontrado. */
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };
