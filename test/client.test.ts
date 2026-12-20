@@ -132,6 +132,29 @@ describe("CentralMacatuba", () => {
     expect((result as Blob).type).toBe("application/pdf");
   });
 
+  it("supports retorno=url for calendar generation as JSON", async () => {
+    const fetcher = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ano: 2026,
+          formato: "png",
+          url: "https://centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/CALENDARIO/2026.png",
+        }),
+        { headers: { "content-type": "application/json" } },
+      ),
+    );
+    const client = new CentralMacatuba({ fetch: fetcher });
+    const result = await client.request("/api/calendario/gerar", {
+      ano: 2026,
+      formato: "png",
+      retorno: "url",
+    });
+
+    expect(result).toMatchObject({ ano: 2026, formato: "png" });
+    const requestedUrl = String(fetcher.mock.calls[0]?.[0]);
+    expect(requestedUrl).toContain("retorno=url");
+  });
+
   it("rejects undocumented binary formats from calendar generation", async () => {
     const client = new CentralMacatuba({
       fetch: vi.fn().mockResolvedValue(

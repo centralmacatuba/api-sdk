@@ -1,6 +1,7 @@
 import type {
   CalendarDayResponse,
   CalendarGenerateJsonResponse,
+  CalendarGenerateUrlResponse,
   EndpointQuery,
   EndpointResponse,
 } from "../src/types.js";
@@ -61,6 +62,15 @@ type CalendarGenerateJsonExcludesBlob = Assert<
 >;
 type CalendarGenerateYearIsNumber = Assert<
   Equal<CalendarGenerateJsonResponse["ano"], number>
+>;
+type CalendarGenerateUrlIsTyped = Assert<
+  Equal<CalendarGenerateUrlResponse["url"], string>
+>;
+type CalendarGenerateRetornoIsRestricted = Assert<
+  Equal<
+    NonNullable<EndpointQuery<"/api/calendario/gerar">["retorno"]>,
+    "blob" | "url"
+  >
 >;
 type CalendarGenerateMonthDayIsTyped = Assert<
   Equal<
