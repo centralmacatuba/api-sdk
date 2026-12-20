@@ -1,5 +1,11 @@
 # @centralmacatuba/api
 
+## 0.1.1
+
+### Patch Changes
+
+- a46c5a5: Adiciona o parâmetro `retorno=blob|url` ao `calendario/gerar`: com `formato=pdf|png`, `blob` (padrão) devolve o arquivo e `url` devolve JSON com ano, formato e a URL pública padronizada do arquivo no R2.
+
 ## 0.1.0
 
 ### Minor Changes
