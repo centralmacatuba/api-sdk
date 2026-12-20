@@ -11,6 +11,7 @@ export type {
   ApiResponseWithMetadata,
   CalendarDayResponse,
   CalendarGenerateJsonResponse,
+  CalendarGenerateUrlResponse,
   CentralMacatubaOptions,
   EndpointQuery,
   EndpointRequestArgs,

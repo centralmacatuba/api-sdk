@@ -97,8 +97,14 @@ export type HealthResponse = EndpointResponse<"/">;
 /** Calendar verification response, kept identical to the OpenAPI contract. */
 export type CalendarDayResponse = EndpointResponse<"/api/calendario/verificar">;
 
-/** JSON variant of calendar generation, excluding its documented PDF/PNG responses. */
-export type CalendarGenerateJsonResponse = Exclude<
+/** JSON calendar variant of calendar generation (formato=json). */
+export type CalendarGenerateJsonResponse = Extract<
   EndpointResponse<"/api/calendario/gerar">,
-  Blob
+  { meses: unknown }
+>;
+
+/** URL variant of calendar generation (formato=pdf|png with retorno=url). */
+export type CalendarGenerateUrlResponse = Extract<
+  EndpointResponse<"/api/calendario/gerar">,
+  { url: string }
 >;
