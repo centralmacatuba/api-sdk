@@ -61,7 +61,7 @@ export interface paths {
         };
         /**
          * gerar
-         * @description Gera o calendário anual em JSON, PDF ou PNG.
+         * @description Gera o calendário anual em JSON, PDF ou PNG. Para pdf/png, retorno=blob (padrão) devolve o arquivo e retorno=url devolve JSON com a URL pública padronizada do arquivo no R2.
          */
         get: operations["calendario_gerar"];
         put?: never;
@@ -1176,6 +1176,8 @@ export interface operations {
                 /** @description Ano do calendário. Se omitido, usa o ano atual do servidor. */
                 ano?: number;
                 formato?: "json" | "pdf" | "png";
+                /** @description Somente para formato=pdf ou png: blob devolve o arquivo; url garante o arquivo no R2 e devolve JSON com ano, formato e url. Com formato=json, retorno=url responde 400. */
+                retorno?: "blob" | "url";
             };
             header?: never;
             path?: never;
@@ -1183,7 +1185,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Calendário anual no formato solicitado: JSON, PDF ou PNG. */
+            /** @description Calendário anual no formato solicitado: JSON, PDF ou PNG. Com retorno=url (pdf/png), JSON com ano, formato e a URL pública do arquivo. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1204,6 +1206,15 @@ export interface operations {
                                 };
                             };
                         };
+                    } | {
+                        ano: number;
+                        /** @enum {string} */
+                        formato: "pdf" | "png";
+                        /**
+                         * Format: uri
+                         * @description URL pública padronizada do arquivo no R2, por ano.
+                         */
+                        url: string;
                     };
                     "application/pdf": string;
                     "image/png": string;
@@ -1288,7 +1299,7 @@ export interface operations {
                     } | components["schemas"]["ApiErrorResponse"];
                 };
             };
-            /** @description Geração de PDF temporariamente indisponível (biblioteca Dompdf não disponível no servidor), para formato=pdf. */
+            /** @description Geração de PDF indisponível ou, com retorno=url, falha ao gravar o arquivo no R2. */
             503: {
                 headers: {
                     [name: string]: unknown;

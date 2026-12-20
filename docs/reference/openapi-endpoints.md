@@ -68,7 +68,7 @@ Retorna a data consultada, o dia da semana, se é fim de semana e os eventos ati
 
 **gerar**
 
-Gera o calendário anual em JSON, PDF ou PNG.
+Gera o calendário anual em JSON, PDF ou PNG. Para pdf/png, retorno=blob (padrão) devolve o arquivo e retorno=url devolve JSON com a URL pública padronizada do arquivo no R2.
 
 ### Parâmetros de consulta
 
@@ -76,10 +76,11 @@ Gera o calendário anual em JSON, PDF ou PNG.
 |---|---:|---|---|
 | `ano` | Não | integer | Ano do calendário. Se omitido, usa o ano atual do servidor. |
 | `formato` | Não | "json" / "pdf" / "png" | — |
+| `retorno` | Não | "blob" / "url" | Somente para formato=pdf ou png: blob devolve o arquivo; url garante o arquivo no R2 e devolve JSON com ano, formato e url. Com formato=json, retorno=url responde 400. |
 
 ### Resposta de sucesso (HTTP 200)
 
-Calendário anual no formato solicitado: JSON, PDF ou PNG.
+Calendário anual no formato solicitado: JSON, PDF ou PNG. Com retorno=url (pdf/png), JSON com ano, formato e a URL pública do arquivo.
 
 ### Respostas adicionais
 
@@ -92,7 +93,7 @@ Calendário anual no formato solicitado: JSON, PDF ou PNG.
 | 429 | Limite de requisições excedido no gateway público (rate limiting por IP, janela de 60 segundos; limite configurável por CM_RATE_LIMIT_PUBLIC_PER_MINUTE, padrão 120/min, 0 desativa). Aguarde o tempo indicado em Retry-After. |
 | 500 | Erro interno no endpoint PHP ou no serviço de dados. |
 | 502 | Falha do gateway ao encaminhar a requisição ao serviço privado. |
-| 503 | Geração de PDF temporariamente indisponível (biblioteca Dompdf não disponível no servidor), para formato=pdf. |
+| 503 | Geração de PDF indisponível ou, com retorno=url, falha ao gravar o arquivo no R2. |
 
 ## GET `/api/dominios/verificar`
 
